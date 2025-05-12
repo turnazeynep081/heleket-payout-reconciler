@@ -1,0 +1,12 @@
+created_at,order_id,status,is_final,merchant_amount,txid,note
+2024-09-18T11:24:05Z,PO-2409-0144,paid,true,117.60,af68623a4ed3b6dc2de0e3b719dcae363ec6612fc5e59a2a5096060a970bea00,"designer payout"
+2024-10-14T09:02:33Z,PO-2410-0521,paid,true,82.81,dc7682ed040c389d83a70736be50e323ff16ca8f8c1f0eae92652876e4c45d7b,"copywriter batch payout"
+2024-11-08T14:47:10Z,PO-2411-0837,paid,true,210.00,ad590eca02835d195826c779c36b1936c9909b42055b6971943c651c33f69f4e,"traffic contractor payout, booked at the requested amount before the provider statement arrived"
+2024-12-16T10:31:44Z,PO-2412-1156,paid,true,147.00,5119ae315170ee22da76577a91aeb1311cd7590d6088c0b5af6ce0f65b6bccd5,"studio contractor payout, December"
+2024-12-16T11:02:27Z,PO-2412-1156,paid,true,147.00,5119ae315170ee22da76577a91aeb1311cd7590d6088c0b5af6ce0f65b6bccd5,"studio contractor payout, booked a second time after the repeated notification"
+2025-01-13T16:05:27Z,PO-2501-0218,fail,true,0.00,,"internal P2P payout failed, closed without payout (txid absent is normal here)"
+2025-02-10T12:18:52Z,PO-2502-0611,paid,true,132.00,,"booked from panel, txid pending"
+2025-02-10T12:19:36Z,PO-2502-0612,paid,true,58.00,,"booked paid per panel view"
+2025-03-03T09:55:18Z,PO-2503-0190,paid,true,240.00,,
+2025-03-07T13:40:22Z,PO-2503-0455,cancel,true,0.00,,"cancelled by the merchant before processing"
+2025-03-12T08:12:09Z,PO-2503-1129,system_fail,false,0.00,,"provider-side failure, not settled yet"
