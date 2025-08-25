@@ -38,5 +38,8 @@ for.
   compare it against the journal, not against `amount`.
 
 See the parent project for the invoice-side flow and the archived dataset.
+Dataset-level findings from the export — duplicate webhook deliveries,
+rows closed while not final — are documented in the
+[heleket-invoice-archive issues](https://github.com/turnazeynep081/heleket-invoice-archive/issues).
 
 MIT license.
