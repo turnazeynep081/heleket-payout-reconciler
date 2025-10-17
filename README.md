@@ -26,7 +26,9 @@ python reconcile_payouts.py
 
 The journal contains three classes of discrepancies; the script explains
 each of them and ends with a verdict when every difference is accounted
-for.
+for. The verdict counts explained discrepancy classes as expected — adapt
+the classification policy to your own journal rules before trusting the
+output unchanged.
 
 ## Status semantics used
 
