@@ -39,7 +39,7 @@ output unchanged.
 - `merchant_amount` is the merchant balance debit including commission;
   compare it against the journal, not against `amount`.
 
-See the parent project for the invoice-side flow and the archived dataset.
+See the parent project for the invoice-side flow and the archived dataset. The staging gateway behind it is still online: https://heleket-invoice-archive.net — invoice creation via /?mode=admin.
 Dataset-level findings from the export — duplicate webhook deliveries,
 rows closed while not final — are documented in the
 [heleket-invoice-archive issues](https://github.com/turnazeynep081/heleket-invoice-archive/issues).
