@@ -24,6 +24,12 @@ Run from the repository root (Python 3.10+, standard library only):
 python reconcile_payouts.py
 ```
 
+The inputs are the vendored dataset, not a live connection — the script
+reads only the files under `payouts/` (that is the point of the offline
+example); point it at your own `payout/list` export for live data. The
+signing key it verifies with is the one the fixtures were published with,
+not a live secret.
+
 The journal contains three classes of discrepancies; the script explains
 each of them and ends with a verdict when every difference is accounted
 for. The verdict counts explained discrepancy classes as expected — adapt
@@ -37,7 +43,9 @@ output unchanged.
 - A missing `txid` does not imply failure: internal P2P payouts and failed
   payouts are both documented without a blockchain hash.
 - `merchant_amount` is the merchant balance debit including commission;
-  compare it against the journal, not against `amount`.
+  compare it against the journal, not against `amount`. The commission
+  split is read off this dataset — `merchant_amount < amount` is a
+  signature worth explaining, not a universal fee rule.
 
 See the parent project for the invoice-side flow and the archived dataset. The staging gateway behind it is still online: https://heleket-invoice-archive.net — invoice creation via /?mode=admin.
 Dataset-level findings from the export — duplicate webhook deliveries,

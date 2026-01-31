@@ -7,8 +7,13 @@ difference between the journal and the provider history is explained by
 a documented rule. The script uses only the standard library, touches no
 external system and writes no file.
 
+Amount semantics: ``merchant_amount`` is the debited amount, commission
+included; comparing a journal row against the requested ``amount`` is
+only valid as a debit check. The commission split is read off this
+dataset — it is not a universal fee rule.
+
 Usage:
-    python examples/reconcile-payouts.py
+    python reconcile_payouts.py
 """
 
 from __future__ import annotations
@@ -200,9 +205,9 @@ def main() -> int:
                 add_finding(
                     "fee_in_merchant_amount", order_id,
                     f"journal booked {booked} at the requested amount, "
-                    f"provider debited {debit} net of fee ({fee} commission)")
+                    f"provider debited {debit} ({fee} less)")
                 print(f"    {order_id}  journal {booked} vs provider debit {debit} "
-                      f"(difference {fee} = provider fee)")
+                      f"(difference {fee}, read as the provider commission below)")
             else:
                 add_finding(
                     "unexplained_amount_difference", order_id,
@@ -247,7 +252,10 @@ def main() -> int:
                 elif finding["kind"] == "journal_closed_open_payout":
                     rule = "is_final=false keeps the row open until the final delivery"
                 else:
-                    rule = "merchant_amount is the debited amount net of commission"
+                    rule = ("merchant_amount is the debit in this dataset and the "
+                            "difference matches its commission — a dataset-level "
+                            "reading, not a universal fee rule; confirm the split "
+                            "against your own export's fee schedule")
                 print(f"    {i}. {finding['order_id']}  {finding['detail']}")
                 print(f"       -> explained: {rule}")
             else:
