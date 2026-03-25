@@ -47,6 +47,12 @@ output unchanged.
   split is read off this dataset — `merchant_amount < amount` is a
   signature worth explaining, not a universal fee rule.
 
+Positioning: this is a ledger-level reconciliation (journal vs provider
+history, `is_final` semantics, duplicate bookings) — for a simple
+single-payout API lookup, the official SDK's
+`examples/08_get_payout_info.py` is the right starting point; this tool
+adds the ledger comparison layer on top.
+
 See the parent project for the invoice-side flow and the archived dataset. The staging gateway behind it is still online: https://heleket-invoice-archive.net — invoice creation via /?mode=admin.
 Dataset-level findings from the export — duplicate webhook deliveries,
 rows closed while not final — are documented in the
