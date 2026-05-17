@@ -42,7 +42,7 @@ output unchanged.
   open and refresh through the payout info endpoint.
 - A missing `txid` does not imply failure: internal P2P payouts and failed
   payouts are both documented without a blockchain hash.
-- `merchant_amount` is the merchant balance debit including commission;
+- `merchant_amount` is the merchant balance debit net of commission;
   compare it against the journal, not against `amount`. The commission
   split is read off this dataset — `merchant_amount < amount` is a
   signature worth explaining, not a universal fee rule.

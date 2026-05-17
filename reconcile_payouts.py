@@ -7,8 +7,8 @@ difference between the journal and the provider history is explained by
 a documented rule. The script uses only the standard library, touches no
 external system and writes no file.
 
-Amount semantics: ``merchant_amount`` is the debited amount, commission
-included; comparing a journal row against the requested ``amount`` is
+Amount semantics: ``merchant_amount`` is the debited amount net of
+commission; comparing a journal row against the requested ``amount`` is
 only valid as a debit check. The commission split is read off this
 dataset — it is not a universal fee rule.
 
