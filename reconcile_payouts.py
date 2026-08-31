@@ -21,6 +21,7 @@ from __future__ import annotations
 import base64
 import csv
 import hashlib
+import hmac
 import json
 import sys
 from decimal import Decimal
@@ -98,7 +99,7 @@ def main() -> int:
     print("Signature verification")
     bad_signs = 0
     for delivery in deliveries:
-        if delivery.get("sign") != expected_sign(delivery["payload"]):
+        if not hmac.compare_digest(delivery.get("sign") or "", expected_sign(delivery["payload"])):
             bad_signs += 1
             print(f"    FAIL {delivery['event_id']} signature mismatch")
     print(f"    ok {len(deliveries) - bad_signs}/{len(deliveries)} deliveries carry "
