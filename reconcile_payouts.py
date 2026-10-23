@@ -113,6 +113,9 @@ def main() -> int:
     duplicates = 0
     for delivery in deliveries:
         payload = delivery["payload"]
+        if not hmac.compare_digest(delivery.get("sign") or "", expected_sign(payload)):
+            print(f"    {payload['order_id']}  event {delivery['event_id']}  -> skipped: invalid signature")
+            continue
         order_id = payload["order_id"]
         is_final = bool(payload["is_final"])
         state = f"{payload['status']} is_final={str(is_final).lower()}"
