@@ -49,7 +49,7 @@ output unchanged.
 
 Positioning: this is a ledger-level reconciliation (journal vs provider
 history, `is_final` semantics, duplicate bookings) — for a simple
-single-payout API lookup, the official SDK's
+single-payout API lookup, the Heleket SDK's
 `examples/08_get_payout_info.py` is the right starting point; this tool
 adds the ledger comparison layer on top.
 
